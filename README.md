@@ -6,8 +6,13 @@ The `ros` folder contains code for a ROS node that interfaces with the sawIntuit
 
 If needed, one can also add OpenIGTLink support using sawOpenIGTLink with a few simple configuration files.
 
+# License
+
+You may use the SAW-authored code under either the [MIT License](LICENSE) or the
+[CISST Software License Agreement](LICENSE-CISST), at your option.
+`LicenseRef-CISST` in source headers refers to `LICENSE-CISST`.
+
 # Links
- * License: http://github.com/jhu-cisst/cisst/blob/master/license.txt
  * JHU-LCSR software: http://jhu-lcsr.github.io/software/
 
 # Dependencies
