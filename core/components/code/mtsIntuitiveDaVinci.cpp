@@ -620,10 +620,7 @@ void mtsIntuitiveDaVinci::StreamCallback(void)
                 arm->m_measured_cv.Valid() = false;
             } else {
                 ISI_VECTOR * isiTransform = reinterpret_cast<ISI_VECTOR *>(streamData.data);
-                vctDouble3 & vel = arm->m_measured_cv.VelocityLinear();
-                vel[0] = isiTransform->x;
-                vel[1] = isiTransform->y;
-                vel[2] = isiTransform->z;
+                arm->m_measured_cv.VelocityLinear().Assign(isiTransform->x, isiTransform->y, isiTransform->z);
                 arm->m_measured_cv.Valid() = true;
             }
         }
@@ -643,10 +640,7 @@ void mtsIntuitiveDaVinci::StreamCallback(void)
                 arm->m_measured_cv.Valid() = false;
             } else {
                 ISI_VECTOR * isiTransform = reinterpret_cast<ISI_VECTOR *>(streamData.data);
-                vctDouble3 & vel = arm->m_measured_cv.VelocityAngular();
-                vel[0] = isiTransform->x;
-                vel[1] = isiTransform->y;
-                vel[2] = isiTransform->z;
+                arm->m_measured_cv.VelocityAngular().Assign(isiTransform->x, isiTransform->y, isiTransform->z);
                 arm->m_measured_cv.Valid() = true;
             }
         }
