@@ -1,20 +1,8 @@
-/* -*- Mode: C++; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*-    */
-/* ex: set filetype=cpp softtabstop=4 shiftwidth=4 tabstop=4 cindent expandtab: */
+// SPDX-License-Identifier: MIT OR LicenseRef-CISST
+// Copyright (c) 2010-2024 Johns Hopkins University
 
-/*
-  Author(s):  Anton Deguet, Nicolas Padoy
-  Created on: 2010-04-06
-
-  (C) Copyright 2010-2024 Johns Hopkins University (JHU), All Rights Reserved.
-
---- begin cisst license - do not edit ---
-
-This software is provided "as is" under an open source license, with
-no warranty.  The complete license can be found in license.txt and
-http://www.cisst.org/cisst/license.txt.
-
---- end cisst license ---
-*/
+// Authors: Anton Deguet, Nicolas Padoy
+// Created on: 2010-04-06
 
 #include <sawIntuitiveDaVinci/mtsIntuitiveDaVinci.h>
 
@@ -620,10 +608,7 @@ void mtsIntuitiveDaVinci::StreamCallback(void)
                 arm->m_measured_cv.Valid() = false;
             } else {
                 ISI_VECTOR * isiTransform = reinterpret_cast<ISI_VECTOR *>(streamData.data);
-                vctDouble3 & vel = arm->m_measured_cv.VelocityLinear();
-                vel[0] = isiTransform->x;
-                vel[1] = isiTransform->y;
-                vel[2] = isiTransform->z;
+                arm->m_measured_cv.VelocityLinear().Assign(isiTransform->x, isiTransform->y, isiTransform->z);
                 arm->m_measured_cv.Valid() = true;
             }
         }
@@ -643,10 +628,7 @@ void mtsIntuitiveDaVinci::StreamCallback(void)
                 arm->m_measured_cv.Valid() = false;
             } else {
                 ISI_VECTOR * isiTransform = reinterpret_cast<ISI_VECTOR *>(streamData.data);
-                vctDouble3 & vel = arm->m_measured_cv.VelocityAngular();
-                vel[0] = isiTransform->x;
-                vel[1] = isiTransform->y;
-                vel[2] = isiTransform->z;
+                arm->m_measured_cv.VelocityAngular().Assign(isiTransform->x, isiTransform->y, isiTransform->z);
                 arm->m_measured_cv.Valid() = true;
             }
         }
